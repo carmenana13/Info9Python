@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INFORMATICĂ, CLASA A IX-A</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        code, pre { font-family: 'Fira Code', monospace; }
+        .hidden-section { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+    <header class="bg-blue-900 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i class="fa-solid fa-laptop-code text-3xl text-yellow-400"></i>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight">INFORMATICĂ, CLASA A IX-A</h1>
+                    <p class="text-xs text-blue-200">Auxiliar digital, clasa a IX-a, programa școlară 2026</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4 hidden md:flex">
+                <span class="bg-blue-800 text-yellow-400 px-3 py-1 rounded-full text-xs font-semibold border border-blue-700">
+                    <i class="fa-brands fa-python mr-1"></i> Python, C++ (Regim Normal + Intensiv)
+                </span>
+                <span class="bg-slate-800 text-slate-200 px-3 py-1 rounded-full text-xs font-semibold border border-slate-700">
+                     prof. dr. Carmen Ana ANTON
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex-grow max-w-7xl w-full mx-auto flex flex-col md:flex-row">
+        
+        <aside class="w-full md:w-80 bg-white border-r border-slate-200 p-4 shrink-0 overflow-y-auto" style="height: calc(100vh - 70px);">
+            <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">CUPRINS</h2>
+            <nav class="space-y-1" id="chapter-menu">
+                <button onclick="switchTab('cap1')" id="btn-cap1" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors bg-blue-50 text-blue-700"><i class="fa-solid fa-gears mr-2 w-5 text-center"></i>1. Strategii & Eficiență</button>
+                <button onclick="switchTab('cap2')" id="btn-cap2" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"><i class="fa-solid fa-cube mr-2 w-5 text-center"></i>2. Tipuri de date & Expresii</button>
+                <button onclick="switchTab('cap3')" id="btn-cap3" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"><i class="fa-solid fa-arrow-down-long-arrow-up mr-2 w-5 text-center"></i>3. Instrucțiuni Liniare</button>
+                <button onclick="switchTab('cap4')" id="btn-cap4" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"><i class="fa-solid fa-code-branch mr-2 w-5 text-center"></i>4. Instrucțiuni Decizionale</button>
+                <button onclick="switchTab('cap5')" id="btn-cap5" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"><i class="fa-solid fa-rotate mr-2 w-5 text-center"></i>5. Instrucțiuni Repetitive</button>
+                <button onclick="switchTab('cap6')" id="btn-cap6" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"><i class="fa-solid fa-brain mr-2 w-5 text-center"></i>6. Algoritmi Elementari</button>
+                <button onclick="switchTab('cap7')" id="btn-cap7" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"><i class="fa-solid fa-folder-tree mr-2 w-5 text-center"></i>7. Memorarea Datelor</button>
+                <button onclick="switchTab('cap8')" id="btn-cap8" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"><i class="fa-solid fa-list-ol mr-2 w-5 text-center"></i>8. Liste (Py) vs Tablouri</button>
+                <button onclick="switchTab('cap9')" id="btn-cap9" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"><i class="fa-solid fa-layer-group mr-2 w-5 text-center"></i>9. Organizarea Datelor</button>
+                <button onclick="switchTab('cap10')" id="btn-cap10" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"><i class="fa-solid fa-cubes mr-2 w-5 text-center"></i>10. POO</button>
+                <button onclick="switchTab('cap11')" id="btn-cap11" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"><i class="fa-solid fa-arrow-down-a-z mr-2 w-5 text-center"></i>11. Sortări, Tkinter & Fișiere</button>
+            </nav>
+        </aside>
+
+        <main class="flex-grow p-6 md:p-8 overflow-y-auto" style="height: calc(100vh - 70px);">
+
+            <section id="content-cap1" class="chapter-content space-y-6">
+                <h2 class="text-3xl font-extrabold text-slate-900 border-b pb-2">1. Strategii de rezolvare a problemelor</h2>
+                
+                <h3 class="text-xl font-bold text-slate-800">1.1 Etapele elaborării unui program</h3>
+                <ul class="list-disc ml-5 space-y-2 text-sm text-slate-700">
+                    <li><strong>Analiza:</strong> identificarea datelor de intrare, ieșire și de manevră; organizarea conceptuală a datelor.</li>
+                    <li><strong>Proiectarea:</strong> descompunerea în module, reprezentarea prin schemă logică sau pseudocod.</li>
+                    <li><strong>Implementarea:</strong> codificarea algoritmului într-un limbaj (Python / C++).</li>
+                    <li><strong>Testarea:</strong> verificarea cu seturi de date de test pentru identificarea și corectarea erorilor.</li>
+                </ul>
+
+                <h3 class="text-xl font-bold text-slate-800">1.2 Pseudocod - corespondență cu Python / C++</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-100 p-3 rounded"><strong>Pseudocod:</strong> <code>citește x</code>, <code>scrie x</code>, <code>dacă...atunci</code></div>
+                    <div class="bg-yellow-50 p-3 rounded border border-yellow-200"><strong>Python:</strong> <code>x = int(input())</code>, <code>print(x)</code>, <code>if...:</code></div>
+                    <div class="bg-slate-800 text-white p-3 rounded"><strong>C++:</strong> <code>cin >> x;</code>, <code>cout &lt;&lt; x;</code>, <code>if (...)</code></div>
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-800">1.3 Eficiența algoritmilor. Notația O()</h3>
+                <ul class="list-disc ml-5 text-sm text-slate-700 space-y-1">
+                    <li><strong>O(1)</strong> - Timp constant (ex. atribuiri, verificarea parității).</li>
+                    <li><strong>O(log n)</strong> - Timp logaritmic (ex. căutarea binară, exponențierea rapidă).</li>
+                    <li><strong>O(n)</strong> - Timp liniar (ex. parcurgerea unui tablou/listă).</li>
+                    <li><strong>O(n²)</strong> - Timp pătratic (ex. metoda bulelor, selecția minimului, parcurgeri imbricate).</li>
+                </ul>
+
+                <div class="mt-8 bg-blue-50 border border-blue-200 rounded p-4">
+                    <h4 class="font-bold mb-2">Verifică-ți cunoștințele!</h4>
+                    <p class="text-sm mb-2">În ce etapă se realizează reprezentarea algoritmului în pseudocod?</p>
+                    <div class="space-x-2">
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">Analiza</button>
+                        <button onclick="quiz(this, true)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">Proiectarea</button>
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">Implementarea</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="content-cap2" class="chapter-content space-y-6 hidden-section">
+                <h2 class="text-3xl font-extrabold text-slate-900 border-b pb-2">2. Tipuri de date, operatori și expresii</h2>
+                
+                <h3 class="text-xl font-bold">2.1 Tipuri de date de bază</h3>
+                <table class="w-full text-sm text-left border">
+                    <tr class="bg-slate-200"><th class="p-2 border">Descriere</th><th class="p-2 border">Python</th><th class="p-2 border">C++</th></tr>
+                    <tr><td class="p-2 border">Întregi</td><td class="p-2 border font-mono">int</td><td class="p-2 border font-mono">int, long long</td></tr>
+                    <tr><td class="p-2 border">Reale</td><td class="p-2 border font-mono">float</td><td class="p-2 border font-mono">float, double</td></tr>
+                    <tr><td class="p-2 border">Logice</td><td class="p-2 border font-mono">bool (True, False)</td><td class="p-2 border font-mono">bool (true, false)</td></tr>
+                    <tr><td class="p-2 border">Caractere/Șiruri</td><td class="p-2 border font-mono">str</td><td class="p-2 border font-mono">char, string</td></tr>
+                </table>
+
+                <h3 class="text-xl font-bold">2.2 & 2.3 Operatori (Aritmetici, Relaționali, Logici)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-yellow-50 p-4 border border-yellow-200 rounded">
+                        <h4 class="font-bold text-yellow-800">Python</h4>
+                        <ul class="text-xs space-y-1 font-mono mt-2">
+                            <li>/ (împărțire reală)</li>
+                            <li>// (câtul împărțirii)</li>
+                            <li>% (restul împărțirii)</li>
+                            <li>** (putere)</li>
+                            <li>and, or, not (logici)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-800 text-white p-4 rounded">
+                        <h4 class="font-bold text-slate-300">C++</h4>
+                        <ul class="text-xs space-y-1 font-mono mt-2">
+                            <li>/ (împărțire întreagă/reală)</li>
+                            <li>% (restul împărțirii, doar pe int)</li>
+                            <li>&& (și), || (sau), ! (negație)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-bold">2.4 Conversii de tip (Casting)</h3>
+                <p class="text-sm">În Python: <code>x = int("10")</code>, <code>y = float("3.14")</code>, <code>s = str(25)</code>.</p>
+
+                <h3 class="text-xl font-bold">2.6 Simboluri scheme logice</h3>
+                <ul class="list-disc ml-5 text-sm space-y-1">
+                    <li><strong>Oval:</strong> START / STOP</li>
+                    <li><strong>Paralelogram:</strong> CITEȘTE / SCRIE</li>
+                    <li><strong>Romb:</strong> DECISIE (Dacă... Atunci)</li>
+                    <li><strong>Dreptunghi:</strong> ATRIBUIRE / CALCUL</li>
+                </ul>
+
+                <div class="mt-8 bg-blue-50 border border-blue-200 rounded p-4">
+                    <h4 class="font-bold mb-2">Verifică-ți cunoștințele!</h4>
+                    <p class="text-sm mb-2">Care este operatorul pentru câtul împărțirii întregi în Python?</p>
+                    <div class="space-x-2">
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">/</button>
+                        <button onclick="quiz(this, true)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">//</button>
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">%</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="content-cap3" class="chapter-content space-y-6 hidden-section">
+                <h2 class="text-3xl font-extrabold text-slate-900 border-b pb-2">3. Instrucțiuni liniare</h2>
+                
+                <h3 class="text-xl font-bold">3.1 Atribuirea, 3.2 Citirea, 3.3 Afișarea</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-slate-900 text-yellow-300 p-4 rounded font-mono text-sm">
+                        # PYTHON<br>
+                        # Atribuire<br>
+                        a = 5<br>
+                        # Citire<br>
+                        b = int(input("b: "))<br>
+                        # Afisare<br>
+                        print("Suma este:", a + b)
+                    </div>
+                    <div class="bg-slate-900 text-slate-300 p-4 rounded font-mono text-sm">
+                        // C++<br>
+                        // Atribuire<br>
+                        int a = 5;<br>
+                        // Citire<br>
+                        int b;<br>
+                        cin >> b;<br>
+                        // Afisare<br>
+                        cout &lt;&lt; "Suma este: " &lt;&lt; a + b;
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-blue-50 border border-blue-200 rounded p-4">
+                    <h4 class="font-bold mb-2">Verifică-ți cunoștințele!</h4>
+                    <p class="text-sm mb-2">Ce funcție predefinită citeste date de la tastatură în Python, returnând un șir de caractere?</p>
+                    <div class="space-x-2">
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">read()</button>
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">print()</button>
+                        <button onclick="quiz(this, true)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">input()</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="content-cap4" class="chapter-content space-y-6 hidden-section">
+                <h2 class="text-3xl font-extrabold text-slate-900 border-b pb-2">4. Instrucțiuni Decizionale</h2>
+                <h3 class="text-xl font-bold">4.1 Dacă-atunci (if), 4.2 Dacă-altfel (if-else), 4.3 Imbricate</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-slate-900 text-yellow-300 p-4 rounded font-mono text-sm">
+                        # PYTHON (folosind indentarea)<br>
+                        n = int(input())<br>
+                        if n > 0:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;print("Pozitiv")<br>
+                        elif n < 0:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;print("Negativ")<br>
+                        else:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;print("Zero")
+                    </div>
+                    <div class="bg-slate-900 text-slate-300 p-4 rounded font-mono text-sm">
+                        // C++ (folosind acolade)<br>
+                        int n;<br>
+                        cin >> n;<br>
+                        if (n > 0) {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "Pozitiv";<br>
+                        } else if (n < 0) {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "Negativ";<br>
+                        } else {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "Zero";<br>
+                        }
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-blue-50 border border-blue-200 rounded p-4">
+                    <h4 class="font-bold mb-2">Verifică-ți cunoștințele!</h4>
+                    <p class="text-sm mb-2">Care este cuvântul cheie în Python pentru o condiție alternativă (altfel-dacă)?</p>
+                    <div class="space-x-2">
+                        <button onclick="quiz(this, true)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">elif</button>
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">elseif</button>
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">else if</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="content-cap5" class="chapter-content space-y-6 hidden-section">
+                <h2 class="text-3xl font-extrabold text-slate-900 border-b pb-2">5. Instrucțiuni Repetitive</h2>
+                
+                <div class="space-y-4">
+                    <div class="p-4 bg-white border shadow-sm rounded">
+                        <h4 class="font-bold">5.1 Test inițial (while)</h4>
+                        <p class="text-xs text-slate-600 mb-2">Execută atâta timp cât condiția este adevărată. Dacă condiția este falsă de la început, nu se execută niciodată.</p>
+                        <pre class="bg-slate-900 text-yellow-300 p-2 text-xs rounded">i = 1
+while i <= 5:
+    print(i)
+    i += 1</pre>
+                    </div>
+
+                    <div class="p-4 bg-white border shadow-sm rounded">
+                        <h4 class="font-bold">5.2 Test final (do-while / repetă...până când)</h4>
+                        <p class="text-xs text-slate-600 mb-2">Execută blocul cel puțin o dată. În Python se simulează cu o buclă infinită și `break`.</p>
+                        <pre class="bg-slate-900 text-yellow-300 p-2 text-xs rounded">while True:
+    n = int(input("Pozitiv: "))
+    if n > 0:
+        break</pre>
+                    </div>
+
+                    <div class="p-4 bg-white border shadow-sm rounded">
+                        <h4 class="font-bold">5.3 Număr cunoscut de pași (for)</h4>
+                        <p class="text-xs text-slate-600 mb-2">Când știm de câte ori se repetă instrucțiunea. Python folosește <code>range(start, stop, step)</code>.</p>
+                        <pre class="bg-slate-900 text-yellow-300 p-2 text-xs rounded">for i in range(1, 6): # Afiseaza 1 2 3 4 5
+    print(i)</pre>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-blue-50 border border-blue-200 rounded p-4">
+                    <h4 class="font-bold mb-2">Verifică-ți cunoștințele!</h4>
+                    <p class="text-sm mb-2">Cum se generează o secvență de numere de la 0 la 9 în Python pentru o buclă for?</p>
+                    <div class="space-x-2">
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">range(0, 9)</button>
+                        <button onclick="quiz(this, true)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">range(10)</button>
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">range(1, 10)</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="content-cap6" class="chapter-content space-y-6 hidden-section">
+                <h2 class="text-3xl font-extrabold text-slate-900 border-b pb-2">6. Algoritmi Elementari</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div class="bg-white p-4 border rounded shadow-sm">
+                        <h3 class="font-bold text-blue-800">6.1 Prelucrarea cifrelor unui număr</h3>
+                        <pre class="bg-slate-900 text-yellow-300 p-3 mt-2 text-xs rounded font-mono">
+n = int(input())
+suma = 0
+oglindit = 0
+while n > 0:
+    c = n % 10          # Extragem ultima cifră
+    suma += c           # Suma cifrelor
+    oglindit = oglindit * 10 + c # Construire invers
+    n = n // 10         # Eliminăm ultima cifră</pre>
+                    </div>
+                    
+                    <div class="bg-white p-4 border rounded shadow-sm">
+                        <h3 class="font-bold text-blue-800">6.2 CMMDC (Algoritmul lui Euclid cu împărțiri)</h3>
+                        <pre class="bg-slate-900 text-yellow-300 p-3 mt-2 text-xs rounded font-mono">
+a = int(input())
+b = int(input())
+while b != 0:
+    r = a % b
+    a = b
+    b = r
+print("CMMDC:", a)
+# CMMMC = (x * y) // a (unde x, y sunt a, b inițiale)</pre>
+                    </div>
+
+                    <div class="bg-white p-4 border rounded shadow-sm">
+                        <h3 class="font-bold text-blue-800">6.3 Descompunere în factori primi</h3>
+                        <pre class="bg-slate-900 text-yellow-300 p-3 mt-2 text-xs rounded font-mono">
+n = int(input())
+d = 2
+while n > 1:
+    p = 0
+    while n % d == 0:
+        p += 1
+        n = n // d
+    if p > 0:
+        print(f"Factor {d} la puterea {p}")
+    d += 1
+    if d * d > n and n > 1:
+        d = n # Optimizare pt ultimul factor prim</pre>
+                    </div>
+
+                    <div class="bg-white p-4 border rounded shadow-sm">
+                        <h3 class="font-bold text-blue-800">6.4 Ciurul lui Eratostene & 6.5 Exponențiere rapidă</h3>
+                        <pre class="bg-slate-900 text-yellow-300 p-3 mt-2 text-[10px] rounded font-mono">
+# Ciur O(n log log n)
+ciur = [True] * (MAX + 1)
+ciur[0] = ciur[1] = False
+for i in range(2, int(MAX**0.5) + 1):
+    if ciur[i]:
+        for j in range(i * i, MAX + 1, i):
+            ciur[j] = False
+
+# Exponențiere rapidă O(log n)
+def putere_rapida(a, n):
+    if n == 0: return 1
+    if n % 2 == 0:
+        p = putere_rapida(a, n // 2)
+        return p * p
+    else:
+        return a * putere_rapida(a, n - 1)</pre>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-blue-50 border border-blue-200 rounded p-4">
+                    <h4 class="font-bold mb-2">Verifică-ți cunoștințele!</h4>
+                    <p class="text-sm mb-2">Care este eficiența (complexitatea în timp) a algoritmului de exponențiere rapidă?</p>
+                    <div class="space-x-2">
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">O(n)</button>
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">O(1)</button>
+                        <button onclick="quiz(this, true)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">O(log n)</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="content-cap7" class="chapter-content space-y-6 hidden-section">
+                <h2 class="text-3xl font-extrabold text-slate-900 border-b pb-2">7. Memorarea datelor și organizarea codului</h2>
+                
+                <h3 class="text-xl font-bold">7.1 Subprograme (Funcții)</h3>
+                <p class="text-sm">Folosirea funcțiilor evită redundanța codului. În Python, folosim <code>def</code>. Funcțiile pot returna valori (<code>return</code>) sau doar executa acțiuni (proceduri).</p>
+                <div class="bg-slate-900 text-yellow-300 p-4 rounded font-mono text-xs">
+                    def este_prim(n):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;if n < 2: return False<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;for d in range(2, int(n**0.5) + 1):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if n % d == 0: return False<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return True
+                </div>
+
+                <h3 class="text-xl font-bold">7.2 Variabile locale și globale</h3>
+                <p class="text-sm">O variabilă declarată în interiorul funcției este **locală**. Dacă dorim să modificăm o variabilă definită în afara ei (globală), trebuie să folosim cuvântul cheie <code>global</code> în Python.</p>
+
+                <h3 class="text-xl font-bold">7.3 Subprograme predefinite (matematice)</h3>
+                <p class="text-sm">Python oferă funcții gata create: <code>abs(x)</code>, <code>round(x)</code>, <code>math.sqrt(x)</code> (necesită <code>import math</code>).</p>
+
+                <div class="mt-8 bg-blue-50 border border-blue-200 rounded p-4">
+                    <h4 class="font-bold mb-2">Verifică-ți cunoștințele!</h4>
+                    <p class="text-sm mb-2">Ce instrucțiune trimite un rezultat în afara unei funcții?</p>
+                    <div class="space-x-2">
+                        <button onclick="quiz(this, true)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">return</button>
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">print</button>
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">break</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="content-cap8" class="chapter-content space-y-6 hidden-section">
+                <h2 class="text-3xl font-extrabold text-slate-900 border-b pb-2">8. Colecții de date: Clasa list (Python) și tablouri (C++)</h2>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left border">
+                        <tr class="bg-slate-200"><th class="p-2 border">Operație</th><th class="p-2 border">Python (Listă dinamică)</th><th class="p-2 border">C++ (Tablou static)</th></tr>
+                        <tr>
+                            <td class="p-2 border font-bold">Declarare</td>
+                            <td class="p-2 border font-mono text-yellow-700">L = []<br>L = [0] * n</td>
+                            <td class="p-2 border font-mono text-emerald-700">int v[100];<br>int n = 0;</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border font-bold">Adăugare la final</td>
+                            <td class="p-2 border font-mono text-yellow-700">L.append(x)</td>
+                            <td class="p-2 border font-mono text-emerald-700">v[n++] = x;</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border font-bold">Ștergere ultimul element</td>
+                            <td class="p-2 border font-mono text-yellow-700">L.pop()</td>
+                            <td class="p-2 border font-mono text-emerald-700">n--;</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border font-bold">Lungime</td>
+                            <td class="p-2 border font-mono text-yellow-700">len(L)</td>
+                            <td class="p-2 border font-mono text-emerald-700">Variabilă menținută manual (n)</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="mt-8 bg-blue-50 border border-blue-200 rounded p-4">
+                    <h4 class="font-bold mb-2">Verifică-ți cunoștințele!</h4>
+                    <p class="text-sm mb-2">Ce metodă a obiectului `list` din Python adaugă un element nou exclusiv la capătul listei?</p>
+                    <div class="space-x-2">
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">.add()</button>
+                        <button onclick="quiz(this, true)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">.append()</button>
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">.push()</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="content-cap9" class="chapter-content space-y-6 hidden-section">
+                <h2 class="text-3xl font-extrabold text-slate-900 border-b pb-2">9. Organizarea conceptuală a datelor</h2>
+                
+                <h3 class="text-xl font-bold">9.3 Vector de frecvențe</h3>
+                <p class="text-sm text-slate-700">Utilizat când valorile datelor dintr-un șir aparțin unui interval restrâns (ex. note de la 1 la 10). Fiecare index al vectorului reprezintă elementul, iar valoarea reprezintă de câte ori apare.</p>
+                <pre class="bg-slate-900 text-yellow-300 p-2 text-xs rounded font-mono">frecventa = [0] * 101 # pentru numere 0..100
+for x in lista_numere:
+    frecventa[x] += 1</pre>
+
+                <h3 class="text-xl font-bold">9.4 Simularea Stivei (LIFO) și a Cozii (FIFO)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-slate-100 p-4 rounded border">
+                        <h4 class="font-bold text-red-700">Stiva (LIFO)</h4>
+                        <p class="text-xs mb-2">Ultimul introdus, primul extras.</p>
+                        <ul class="text-xs font-mono">
+                            <li>Adăugare: <code>stiva.append(x)</code></li>
+                            <li>Extragere: <code>x = stiva.pop()</code></li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-100 p-4 rounded border">
+                        <h4 class="font-bold text-green-700">Coada (FIFO)</h4>
+                        <p class="text-xs mb-2">Primul introdus, primul extras.</p>
+                        <ul class="text-xs font-mono">
+                            <li>Adăugare: <code>coada.append(x)</code></li>
+                            <li>Extragere: <code>x = coada.pop(0)</code></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-blue-50 border border-blue-200 rounded p-4">
+                    <h4 class="font-bold mb-2">Verifică-ți cunoștințele!</h4>
+                    <p class="text-sm mb-2">Abrevierea FIFO provine de la conceptualizarea:</p>
+                    <div class="space-x-2">
+                        <button onclick="quiz(this, true)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">First In First Out (Coada)</button>
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">First In Last Out (Stiva)</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="content-cap10" class="chapter-content space-y-6 hidden-section">
+                <h2 class="text-3xl font-extrabold text-slate-900 border-b pb-2">10. Programare Orientată pe Obiecte (POO)</h2>
+                
+                <h3 class="text-xl font-bold">10.1 Introducere în POO (Python)</h3>
+                <p class="text-sm text-slate-700">POO este o paradigmă de programare bazată pe definirea "claselor" care creează "obiecte". Acestea încapsulează date (atribute) și comportamente (metode).</p>
+                
+                <pre class="bg-slate-900 text-yellow-300 p-4 text-xs rounded font-mono">
+class Elev:
+    # Metoda constructor
+    def __init__(self, nume, nota):
+        self.nume = nume   # Atribut
+        self.nota = nota   # Atribut
+        
+    # Metoda clasei
+    def afisare(self):
+        print(f"Elevul {self.nume} are nota {self.nota}")
+
+# Crearea unui obiect (instanțiere)
+e1 = Elev("Popescu Ion", 9)
+e1.afisare()</pre>
+
+                <div class="mt-8 bg-blue-50 border border-blue-200 rounded p-4">
+                    <h4 class="font-bold mb-2">Verifică-ți cunoștințele!</h4>
+                    <p class="text-sm mb-2">Cum se numește funcția `__init__` în POO?</p>
+                    <div class="space-x-2">
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">Distrugător</button>
+                        <button onclick="quiz(this, true)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">Constructor</button>
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">Atribut</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="content-cap11" class="chapter-content space-y-6 hidden-section">
+                <h2 class="text-3xl font-extrabold text-slate-900 border-b pb-2">11. Sortări, Tkinter și Fișiere</h2>
+                
+                <h3 class="text-xl font-bold">11.2 Metode de sortare</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-slate-900 text-white p-3 rounded font-mono text-[10px]">
+                        <span class="text-yellow-400"># Selecția minimului O(n²)</span><br>
+                        for i in range(n-1):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;pmin = i<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;for j in range(i+1, n):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if lst[j] < lst[pmin]: pmin = j<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;lst[i], lst[pmin] = lst[pmin], lst[i]
+                    </div>
+                    <div class="bg-slate-900 text-white p-3 rounded font-mono text-[10px]">
+                        <span class="text-yellow-400"># Bubble Sort (Metoda Bulelor) O(n²)</span><br>
+                        for i in range(n-1):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;for j in range(n-1-i):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if lst[j] > lst[j+1]:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lst[j], lst[j+1] = lst[j+1], lst[j]
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-bold mt-6">11.3 Tkinter - Interfețe grafice</h3>
+                <pre class="bg-slate-900 text-yellow-300 p-2 text-xs rounded font-mono">import tkinter as tk
+f = tk.Tk()
+f.title("Prima App")
+btn = tk.Button(f, text="Apasă", command=exit)
+btn.pack()
+f.mainloop()</pre>
+
+                <h3 class="text-xl font-bold mt-6">11.4 Fișiere text</h3>
+                <table class="w-full text-sm text-left border">
+                    <tr class="bg-slate-200"><th class="p-2 border">Operație Python</th><th class="p-2 border">Operație C++</th></tr>
+                    <tr>
+                        <td class="p-2 border font-mono">f = open("date.txt", "r")<br>text = f.read()<br>f.close()</td>
+                        <td class="p-2 border font-mono">ifstream fin("date.txt");<br>fin >> x;</td>
+                    </tr>
+                    <tr>
+                        <td class="p-2 border font-mono">g = open("iesire.txt", "w")<br>g.write("Salut")<br>g.close()</td>
+                        <td class="p-2 border font-mono">ofstream fout("iesire.txt");<br>fout &lt;&lt; "Salut";</td>
+                    </tr>
+                </table>
+
+                <div class="mt-8 bg-blue-50 border border-blue-200 rounded p-4">
+                    <h4 class="font-bold mb-2">Verifică-ți cunoștințele!</h4>
+                    <p class="text-sm mb-2">Care din metodele de sortare folosește două bucle de repetare imbricate, având complexitate O(n²)?</p>
+                    <div class="space-x-2">
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">Sortarea prin frecvență</button>
+                        <button onclick="quiz(this, true)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">Metoda Bulelor (Bubble Sort)</button>
+                        <button onclick="quiz(this, false)" class="bg-white border px-3 py-1 rounded text-sm hover:bg-slate-100">Exponențierea rapidă</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        function switchTab(chapterId) {
+            document.querySelectorAll('.chapter-content').forEach(sec => sec.classList.add('hidden-section'));
+            document.getElementById('content-' + chapterId).classList.remove('hidden-section');
+
+            const menuButtons = document.querySelectorAll('#chapter-menu button');
+            menuButtons.forEach(btn => {
+                btn.classList.remove('bg-blue-50', 'text-blue-700');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-50', 'hover:text-slate-900');
+            });
+
+            const activeBtn = document.getElementById('btn-' + chapterId);
+            activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-50', 'hover:text-slate-900');
+            activeBtn.classList.add('bg-blue-50', 'text-blue-700');
+            
+            document.querySelector('main').scrollTop = 0;
+        }
+
+        function quiz(btn, isCorrect) {
+            // Reset brothers
+            const parent = btn.parentElement;
+            Array.from(parent.children).forEach(b => {
+                b.classList.remove('bg-green-500', 'text-white', 'bg-red-500');
+                b.classList.add('bg-white', 'text-slate-800');
+            });
+
+            if (isCorrect) {
+                btn.classList.remove('bg-white', 'text-slate-800');
+                btn.classList.add('bg-green-500', 'text-white');
+            } else {
+                btn.classList.remove('bg-white', 'text-slate-800');
+                btn.classList.add('bg-red-500', 'text-white');
+            }
+        }
+    </script>
+
+<script src="https://www.dante-ai.com/embed.js" data-agent-id="47aada48-8d84-47bc-bb93-882f35973917" data-widget-key="wk_pd-X_xxGuQj9p9HPNWLxMNY5E2Ne-vrT" crossorigin="anonymous" async></script>
+
+</body>
+</html>
